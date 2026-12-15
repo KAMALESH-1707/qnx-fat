@@ -1,0 +1,13 @@
+# QNX-FAT demo plant: a small pump station (all signals are SIMULATED).
+#
+#   Inputs  X0 HH_LEVEL (tank high-high)   X1 ESTOP        X2 LOW_LEVEL
+#           X3 OVERLOAD (pump overload)    X4 START_CMD
+#   Outputs Y0 PUMP_RUN   Y1 INLET_VALVE   Y2 HORN         Y3 TRIP_LAMP
+#
+# Evaluated left to right, no parentheses.  Fail-safe state (fatio -s 0x4):
+# pump off, valve closed, horn ON.
+
+Y0 = X4 & !X1 & !X3 & !X2     # pump runs on START unless ESTOP / overload / low level
+Y1 = !X0 & !X1                # inlet valve open unless high-high or ESTOP
+Y2 = X0 | X1 | X3             # horn on any trip condition
+Y3 = X1 | X3                  # trip lamp on ESTOP or overload

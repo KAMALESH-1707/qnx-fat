@@ -1,0 +1,11 @@
+# Cause-and-effect matrix for the demo pump station (see logic.rules).
+# id,preset,cause,cause_value,effect,effect_value,max_ms,description
+# preset: inputs set before the test (X4=1;X0=0 ...) or "-". Scan cycle is 10 ms,
+# so a limit of 30 ms means "within three scans".
+1,X4=1,X1,1,Y0,0,30,ESTOP stops the pump
+2,X4=1,X3,1,Y0,0,30,Pump overload stops the pump
+3,X4=1,X2,1,Y0,0,40,Low level stops the pump
+4,-,X0,1,Y1,0,40,High-high level closes the inlet valve
+5,-,X0,1,Y2,1,40,High-high level sounds the horn
+6,-,X1,1,Y3,1,30,ESTOP lights the trip lamp
+7,-,X4,1,Y0,1,40,START runs the pump

@@ -1,0 +1,8 @@
+build/
+build-sim/
+*.kev
+*.o
+results/
+results-sim/
+image/
+__pycache__/

@@ -1,0 +1,11 @@
+# Same matrix with response limits tighter than the 10 ms scan cycle.
+# With no CPU load this FAILs by design: it shows that the FAT catches a
+# requirement the control cycle can never meet (spec problem, not a bug).
+# id,preset,cause,cause_value,effect,effect_value,max_ms,description
+1,X4=1,X1,1,Y0,0,4,ESTOP stops the pump
+2,X4=1,X3,1,Y0,0,4,Pump overload stops the pump
+3,X4=1,X2,1,Y0,0,4,Low level stops the pump
+4,-,X0,1,Y1,0,4,High-high level closes the inlet valve
+5,-,X0,1,Y2,1,4,High-high level sounds the horn
+6,-,X1,1,Y3,1,4,ESTOP lights the trip lamp
+7,-,X4,1,Y0,1,4,START runs the pump
